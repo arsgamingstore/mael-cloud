@@ -54,27 +54,19 @@ Project ini juga support deployment ke Cloudflare Workers, jadi bisa lebih hemat
 - **🤖 Human Verification:** Terintegrasi dengan Cloudflare Turnstile untuk mencegah bot melakukan registrasi akun secara massal.
 - **📜 Dan Fitur Lainnya:** Masih terus dalam tahap development, jadi bakal ada fitur-fitur baru ke depannya.
 
-## Tech Stack
+## Tech Stack (Teknologi yang Digunakan)
 
-- **Platform**: [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- **Platform:** [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- **Web Framework:** [Hono](https://hono.dev/)
+- **ORM:** [Drizzle](https://orm.drizzle.team/)
+- **Frontend Framework:** [Vue 3](https://vuejs.org/)
+- **UI Framework:** [Element Plus](https://element-plus.org/)
+- **Email Service:** [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
+- **Caching:** [Cloudflare KV](https://developers.cloudflare.com/kv/)
+- **Database:** [Cloudflare D1](https://developers.cloudflare.com/d1/)
+- **File Storage:** [Cloudflare R2](https://developers.cloudflare.com/r2/)
 
-- **Web Framework**: [Hono](https://hono.dev/)
-
-- **ORM**: [Drizzle](https://orm.drizzle.team/)
-
-- **Frontend Framework**: [Vue3](https://vuejs.org/)
-
-- **UI Framework**: [Element Plus](https://element-plus.org/)
-
-- **Kirim Email**: [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
-
-- **Cache**: [Cloudflare KV](https://developers.cloudflare.com/kv/)
-
-- **Database**: [Cloudflare D1](https://developers.cloudflare.com/d1/)
-
-- **File Storage**: [Cloudflare R2](https://developers.cloudflare.com/r2/)
-
-## Struktur Folder
+## Struktur Direktori (Folder Project)
 
 ```
 cloud-mail
