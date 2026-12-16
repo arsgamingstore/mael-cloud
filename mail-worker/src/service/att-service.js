@@ -65,7 +65,7 @@ const attService = {
 
 		for (const img of images) {
 
-			//邮件正文base64图片转cid附件
+			//Gambar base64 di isi email diubah jadi lampiran cid
 			const src = img.getAttribute('src');
 			if (src && src.startsWith('data:image')) {
 				const file = fileUtils.base64ToFile(src);
@@ -87,7 +87,7 @@ const attService = {
 				imageDataList.push(attData);
 			}
 
-			// TinyMCE 可能把路径收成 ../attachments 或 /attachments
+			// TinyMCE bisa aja nyimpen path jadi ../attachments atau /attachments
 			const proxyUrl = proxyService.fromProxyPath(src);
 			if (proxyUrl) {
 				img.setAttribute('src', proxyUrl);
@@ -97,7 +97,7 @@ const attService = {
 			const ossDomain = domainUtils.toOssDomain(r2Domain);
 			const fromOss = ossDomain && src && src.startsWith(ossDomain);
 
-			//邮件正文站内图片转cid附件
+			//Gambar internal di isi email diubah jadi lampiran cid
 			if (fromOss || attKey) {
 
 				const cid = uuidv4().replace(/-/g, '')
@@ -129,11 +129,11 @@ const attService = {
 			}
 		}
 
-		//查询已有内嵌url图片信息
+		//Query info gambar inline URL yang udah ada
 		const keys = [...new Set(imageDataList.filter(item => !item.content).map(item => item.key))];
 		const dbImageList  = await this.selectOneByKeys(c, keys);
 
-		//设置给当前附件
+		//Set ke lampiran yang sekarang
 		await Promise.all(imageDataList.map(async image => {
 			if (image.content) {
 				return;
@@ -264,7 +264,7 @@ const attService = {
 			try {
 				await this.batchDelete(c, delKeyList);
 			} catch (e) {
-				console.error('删除附件文件失败：', e);
+				console.error('Gagal hapus file lampiran: ', e);
 			}
 		}
 
@@ -293,7 +293,7 @@ const attService = {
 		return orm(c).select().from(att).where(inArray(att.key, keys)).orderBy(desc(att.attId)).groupBy(att.key).all();
 	},
 
-	// attachments/、/attachments/、../attachments/ 都收成存储 key。
+	// attachments/, /attachments/, ../attachments/ semuanya dirapikan jadi storage key.
 	fromAttSrc(src) {
 		if (!src) {
 			return null;

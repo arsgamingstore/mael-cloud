@@ -56,7 +56,7 @@ export const useEmailStore = defineStore('email', {
                     item.content = proxyEmailImages(item.content, item.emailId)
                 }
                 if (!item.attList) item.attList = []
-                // 完整列表可能早于「标已读」返回，避免把本地已读状态盖回未读
+                // list lengkap bisa balik duluan sebelum "tandain udah dibaca", jadi jangan sampai status read lokal ketimpa balik jadi unread
                 const prev = this.detailMap[item.emailId]
                 const keepRead = prev?.unread === EmailUnreadEnum.READ
                     || (currentId === item.emailId && this.contentData.email?.unread === EmailUnreadEnum.READ)

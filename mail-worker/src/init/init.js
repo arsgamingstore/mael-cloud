@@ -16,12 +16,64 @@ const dbInit = {
 		await this.v3_4DB(c);
 		await this.v3_5DB(c);
 		await this.v3_6DB(c);
+		await this.v3_7DB(c);
 		await userService.initAdmin(c);
+	},
+
+	async v3_7DB(c) {
+		try {
+			// Migrasi nama permission lama (bahasa China) ke Bahasa Jaksel.
+			const permNames = [
+				['\u90ae\u4ef6', 'Email'],
+				['\u90ae\u4ef6\u5220\u9664', 'Hapus Email'],
+				['\u90ae\u4ef6\u53d1\u9001', 'Kirim Email'],
+				['\u4e2a\u4eba\u8bbe\u7f6e', 'Pengaturan Pribadi'],
+				['\u7528\u6237\u6ce8\u9500', 'Hapus Akun'],
+				['\u7528\u6237\u4fe1\u606f', 'Info User'],
+				['\u7528\u6237\u67e5\u770b', 'Lihat User'],
+				['\u5bc6\u7801\u4fee\u6539', 'Ganti Password'],
+				['\u72b6\u6001\u4fee\u6539', 'Ganti Status'],
+				['\u6743\u9650\u4fee\u6539', 'Ganti Role'],
+				['\u7528\u6237\u5220\u9664', 'Hapus User'],
+				['\u6743\u9650\u63a7\u5236', 'Role & Akses'],
+				['\u8eab\u4efd\u67e5\u770b', 'Lihat Role'],
+				['\u8eab\u4efd\u4fee\u6539', 'Ubah Role'],
+				['\u8eab\u4efd\u5220\u9664', 'Hapus Role'],
+				['\u7cfb\u7edf\u8bbe\u7f6e', 'Pengaturan Sistem'],
+				['\u8bbe\u7f6e\u67e5\u770b', 'Lihat Pengaturan'],
+				['\u8bbe\u7f6e\u4fee\u6539', 'Ubah Pengaturan'],
+				['\u90ae\u7bb1\u4fa7\u680f', 'Sidebar Email'],
+				['\u90ae\u7bb1\u67e5\u770b', 'Lihat Alamat Email'],
+				['\u90ae\u7bb1\u6dfb\u52a0', 'Tambah Alamat Email'],
+				['\u90ae\u7bb1\u5220\u9664', 'Hapus Alamat Email'],
+				['\u7528\u6237\u6dfb\u52a0', 'Tambah User'],
+				['\u53d1\u4ef6\u91cd\u7f6e', 'Reset Kuota Kirim'],
+				['\u90ae\u4ef6\u5217\u8868', 'Semua Email'],
+				['\u90ae\u4ef6\u67e5\u770b', 'Lihat Semua Email'],
+				['\u8eab\u4efd\u6dfb\u52a0', 'Tambah Role'],
+				['\u5206\u6790\u9875', 'Dashboard Analitik'],
+				['\u6570\u636e\u67e5\u770b', 'Lihat Data'],
+				['\u6ce8\u518c\u5bc6\u94a5', 'Kode Undangan'],
+				['\u5bc6\u94a5\u67e5\u770b', 'Lihat Kode Undangan'],
+				['\u5bc6\u94a5\u6dfb\u52a0', 'Tambah Kode Undangan'],
+				['\u5bc6\u94a5\u5220\u9664', 'Hapus Kode Undangan'],
+			];
+			const stmts = permNames.map(([oldName, newName]) =>
+				c.env.db.prepare('UPDATE perm SET name = ? WHERE name = ?').bind(newName, oldName)
+			);
+			stmts.push(
+				c.env.db.prepare('UPDATE role SET name = ?, description = ? WHERE name = ?')
+					.bind('User Biasa', 'Cuma bisa pakai fitur standar, gitu deh', '\u666e\u901a\u7528\u6237')
+			);
+			await c.env.db.batch(stmts);
+		} catch (e) {
+			console.warn(`sql skip:${e.message}`);
+		}
 	},
 
 	async v3_6DB(c) {
 		try {
-			// 保留当前的 1（关闭）和 2（开启），只转换旧版的关闭值和刷新间隔。
+			// Biarin 1 (mati) dan 2 (nyala) tetap gitu, cuma nilai lama dan interval refresh yang dikonversi.
 			await c.env.db.prepare(`
 				UPDATE setting SET auto_refresh = CASE WHEN auto_refresh = 0 THEN 1 ELSE 2 END
 				WHERE auto_refresh NOT IN (1, 2)
@@ -116,7 +168,7 @@ const dbInit = {
 				c.env.db.prepare(`CREATE INDEX IF NOT EXISTS idx_oauth_user_id ON oauth(user_id)`)
 			]);
 		} catch (e) {
-			console.warn(`跳过索引：${e.message}`);
+			console.warn(`Skip index: ${e.message}`);
 		}
 	},
 
@@ -248,11 +300,11 @@ const dbInit = {
 
 	},
 
-	// 2.0 及之前：最终表结构一次 batch 建好，不再逐步 ALTER
+	// Versi 2.0 ke bawah: struktur tabel final dibikin sekali batch, nggak ALTER satu-satu lagi.
 	async intDB(c) {
 		const noticeContent = 'This project is for learning and communication only. Illegal use is prohibited.<br>Please comply with local laws. The author assumes no legal liability.' +
 			'<br><br>' +
-			'本项目仅供学习交流，禁止用于违法业务。<br>请遵守当地法规，作者不承担任何法律责任。';
+			'Project ini cuma buat belajar dan ngobrol soal teknologi, gitu. Dilarang dipakai buat kegiatan ilegal.<br>Patuhi hukum yang berlaku di tempat lo ya, author nggak tanggung jawab kalau ada penyalahgunaan.';
 
 		try {
 			await c.env.db.batch([
@@ -464,42 +516,42 @@ const dbInit = {
 				`).bind(noticeContent),
 				c.env.db.prepare(`
 					INSERT OR IGNORE INTO perm (perm_id, name, perm_key, pid, type, sort) VALUES
-					(1, '邮件', NULL, 0, 0, 0),
-					(2, '邮件删除', 'email:delete', 1, 2, 1),
-					(3, '邮件发送', 'email:send', 1, 2, 0),
-					(4, '个人设置', '', 0, 1, 2),
-					(5, '用户注销', 'my:delete', 4, 2, 0),
-					(6, '用户信息', NULL, 0, 1, 3),
-					(7, '用户查看', 'user:query', 6, 2, 0),
-					(8, '密码修改', 'user:set-pwd', 6, 2, 2),
-					(9, '状态修改', 'user:set-status', 6, 2, 3),
-					(10, '权限修改', 'user:set-type', 6, 2, 4),
-					(11, '用户删除', 'user:delete', 6, 2, 7),
-					(13, '权限控制', '', 0, 1, 5),
-					(14, '身份查看', 'role:query', 13, 2, 0),
-					(15, '身份修改', 'role:set', 13, 2, 1),
-					(16, '身份删除', 'role:delete', 13, 2, 2),
-					(17, '系统设置', '', 0, 1, 6),
-					(18, '设置查看', 'setting:query', 17, 2, 0),
-					(19, '设置修改', 'setting:set', 17, 2, 1),
-					(21, '邮箱侧栏', '', 0, 0, 1),
-					(22, '邮箱查看', 'account:query', 21, 2, 0),
-					(23, '邮箱添加', 'account:add', 21, 2, 1),
-					(24, '邮箱删除', 'account:delete', 21, 2, 2),
-					(25, '用户添加', 'user:add', 6, 2, 1),
-					(26, '发件重置', 'user:reset-send', 6, 2, 6),
-					(27, '邮件列表', '', 0, 1, 4),
-					(28, '邮件查看', 'all-email:query', 27, 2, 0),
-					(29, '邮件删除', 'all-email:delete', 27, 2, 0),
-					(30, '身份添加', 'role:add', 13, 2, -1),
-					(31, '分析页', NULL, 0, 1, 2.1),
-					(32, '数据查看', 'analysis:query', 31, 2, 1),
-					(33, '注册密钥', NULL, 0, 1, 5.1),
-					(34, '密钥查看', 'reg-key:query', 33, 2, 0),
-					(35, '密钥添加', 'reg-key:add', 33, 2, 1),
-					(36, '密钥删除', 'reg-key:delete', 33, 2, 2)
+					(1, 'Email', NULL, 0, 0, 0),
+					(2, 'Hapus Email', 'email:delete', 1, 2, 1),
+					(3, 'Kirim Email', 'email:send', 1, 2, 0),
+					(4, 'Pengaturan Pribadi', '', 0, 1, 2),
+					(5, 'Hapus Akun', 'my:delete', 4, 2, 0),
+					(6, 'Info User', NULL, 0, 1, 3),
+					(7, 'Lihat User', 'user:query', 6, 2, 0),
+					(8, 'Ganti Password', 'user:set-pwd', 6, 2, 2),
+					(9, 'Ganti Status', 'user:set-status', 6, 2, 3),
+					(10, 'Ganti Role', 'user:set-type', 6, 2, 4),
+					(11, 'Hapus User', 'user:delete', 6, 2, 7),
+					(13, 'Role & Akses', '', 0, 1, 5),
+					(14, 'Lihat Role', 'role:query', 13, 2, 0),
+					(15, 'Ubah Role', 'role:set', 13, 2, 1),
+					(16, 'Hapus Role', 'role:delete', 13, 2, 2),
+					(17, 'Pengaturan Sistem', '', 0, 1, 6),
+					(18, 'Lihat Pengaturan', 'setting:query', 17, 2, 0),
+					(19, 'Ubah Pengaturan', 'setting:set', 17, 2, 1),
+					(21, 'Sidebar Email', '', 0, 0, 1),
+					(22, 'Lihat Alamat Email', 'account:query', 21, 2, 0),
+					(23, 'Tambah Alamat Email', 'account:add', 21, 2, 1),
+					(24, 'Hapus Alamat Email', 'account:delete', 21, 2, 2),
+					(25, 'Tambah User', 'user:add', 6, 2, 1),
+					(26, 'Reset Kuota Kirim', 'user:reset-send', 6, 2, 6),
+					(27, 'Semua Email', '', 0, 1, 4),
+					(28, 'Lihat Semua Email', 'all-email:query', 27, 2, 0),
+					(29, 'Hapus Email', 'all-email:delete', 27, 2, 0),
+					(30, 'Tambah Role', 'role:add', 13, 2, -1),
+					(31, 'Dashboard Analitik', NULL, 0, 1, 2.1),
+					(32, 'Lihat Data', 'analysis:query', 31, 2, 1),
+					(33, 'Kode Undangan', NULL, 0, 1, 5.1),
+					(34, 'Lihat Kode Undangan', 'reg-key:query', 33, 2, 0),
+					(35, 'Tambah Kode Undangan', 'reg-key:add', 33, 2, 1),
+					(36, 'Hapus Kode Undangan', 'reg-key:delete', 33, 2, 2)
 				`),
-				// 先写入默认权限，再创建首个角色。两条语句共用同一个批次。
+				// Tulis permission default dulu, baru bikin role pertama. Dua statement ini jalan dalam satu batch.
 				c.env.db.prepare(`
 					WITH default_permissions(id, perm_id) AS (
 						VALUES (100, 2), (101, 21), (102, 22), (103, 23), (104, 24),
@@ -514,7 +566,7 @@ const dbInit = {
 					INSERT INTO role (
 						role_id, name, key, create_time, sort, description, user_id, is_default, send_count, send_type, account_count, avail_domain, ban_email, ban_email_type
 					)
-					SELECT 1, '普通用户', NULL, '0000-00-00 00:00:00', 0, '只有普通使用权限', 0, 1, NULL, 'ban', 10, '', '', 0
+					SELECT 1, 'User Biasa', NULL, '0000-00-00 00:00:00', 0, 'Cuma bisa pakai fitur standar, gitu deh', 0, 1, NULL, 'ban', 10, '', '', 0
 					WHERE NOT EXISTS (SELECT 1 FROM role)
 				`)
 			]);

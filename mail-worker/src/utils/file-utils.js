@@ -29,10 +29,10 @@ const fileUtils = {
 	},
 
 	/**
-	 * 将 Base64 数据转换为 File 对象（自动识别 MIME 类型和文件扩展名）
-	 * @param {string} base64Data 带有 data: 前缀的 base64 数据
-	 * @param {string} [customFilename] 可选，传入自定义文件名（不含扩展名）
-	 * @returns {File} File 对象
+	 * Ubah data Base64 jadi objek File (otomatis ngenalin tipe MIME sama ekstensi file)
+	 * @param {string} base64Data data base64 yang ada prefix data:
+	 * @param {string} [customFilename] opsional, isi nama file custom (tanpa ekstensi)
+	 * @returns {File} objek File
 	 */
 	base64ToFile(base64Data, customFilename) {
 		const match = base64Data.match(/^data:(image|jpeg|video)\/([a-zA-Z0-9.+-]+);base64,/);
@@ -40,8 +40,8 @@ const fileUtils = {
 			throw new Error('Invalid base64 data format');
 		}
 
-		const type = match[1]; // image 或 video
-		const ext = match[2];  // jpg, png, mp4 等
+		const type = match[1]; // image atau video
+		const ext = match[2];  // jpg, png, mp4, dll
 		const mimeType = `${type}/${ext}`;
 		const cleanBase64 = base64Data.replace(/^data:(image|jpeg|video)\/[a-zA-Z0-9.+-]+;base64,/, '');
 

@@ -13,7 +13,7 @@ const verifyRecordService = {
 	},
 
 	async clearRecord(c) {
-		// 仅 UTC 0 点执行，便于配合每小时 cron
+		// Cuma jalan pas UTC jam 0, biar gampang nyambung sama cron per jam
 		if (new Date().getUTCHours() !== 0) {
 			return;
 		}

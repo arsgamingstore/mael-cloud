@@ -1,7 +1,7 @@
 <p align="center">
     <img src="doc/demo/logo.png" width="80px" />
     <h1 align="center">Cloud Mail</h1>
-    <p align="center"><strong>基于 Cloudflare 的一站式邮箱服务平台</strong></p>
+    <p align="center"><strong>Platform email all-in-one yang jalan di Cloudflare, gitu</strong></p>
     <p align="center">
         <a href="https://www.cloudflare.com/" target="_blank">
             <img src="https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&amp;color=F38020&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare" />
@@ -11,11 +11,10 @@
         </a>
         <a href="https://github.com/maillab/cloud-mail/tree/main?tab=MIT-1-ov-file" target="_blank" >
             <img src="https://img.shields.io/badge/license-MIT-green" />
-        </a>  
+        </a>
     </p>
     <p align="center" >
-        <a href="https://skymail.ink">在线演示</a> · <a href="https://docs.skymail.ink">部署文档</a> ·
-        <a align="center"><a href="README-en.md">English</a> | 简体中文 | <a href="README-ja.md">日本語</a></a>
+        <a href="https://skymail.ink">Demo Online</a> · <a href="https://docs.skymail.ink">Dokumentasi Deploy</a>
     </p>
     <p align="center">
         <a href="https://trendshift.io/repositories/20459" target="_blank" >
@@ -28,109 +27,109 @@
 </p>
 
 
-## 项目简介
+## Kenalan Dulu Sih
 
-只需要一个域名，就可以创建多个不同的邮箱，类似各大邮箱平台，本项目支持部署到 Cloudflare Workers ，降低服务器成本，搭建自己的邮箱服务
+Cuma butuh satu domain, lo udah bisa bikin banyak email beda-beda — mirip-mirip platform email gede pada umumnya, gitu. Project ini bisa di-deploy ke Cloudflare Workers, jadi biaya server lo bisa ditekan dan email service pribadi lo langsung jalan.
 
-## 项目展示
+## Tampilan Project
 
 | ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
 |--------------------------|--------------------------|
 | ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
 
-## 功能介绍
+## Fitur-Fitur
 
-- **💰 低成本使用**： 可部署到 Cloudflare Workers 降低服务器成本
+- **💰 Murah Meriah**: Bisa di-deploy ke Cloudflare Workers, jadi ongkos server nggak bikin kantong bolong
 
-- **💻 响应式设计**：响应式布局自动适配PC和大部分手机端浏览器
+- **💻 Responsif Banget**: Layout-nya otomatis nyesuain di PC dan hampir semua browser HP
 
-- **📧 邮件发送**：集成 Cloudflare Email 和 Resend 发送邮件，支持群发
+- **📧 Kirim Email**: Udah terintegrasi sama Cloudflare Email dan Resend buat kirim email, support kirim massal juga
 
-- **🛡️ 管理员功能**：可以对用户，邮件进行管理，RABC权限控制对功能及使用资源限制
+- **🛡️ Fitur Admin**: Bisa ngatur user dan email, ada RBAC permission control buat ngatur akses fitur dan resource
 
-- **📦 附件收发**：支持收发附件，使用R2对象存储保存和下载文件
+- **📦 Lampiran Masuk Keluar**: Support kirim-terima attachment, filenya disimpen di R2 object storage buat di-download
 
-- **🔔 邮件推送**：接收邮件后可以转发到TG机器人或其他服务商邮箱
+- **🔔 Push Email**: Email yang masuk bisa langsung diterusin ke bot Telegram atau email provider lain
 
-- **📡 开放API**：支持使用API批量生成用户，多条件查询邮件 
+- **📡 Open API**: Bisa pakai API buat bikin user massal dan cari email berdasarkan banyak kondisi
 
-- **🔢 验证码识别**：使用Workers AI，自动识别邮件验证码 
+- **🔢 Deteksi Kode Verifikasi**: Pakai Workers AI, otomatis ngenalin kode verifikasi di email
 
-- **📈 数据可视化**：使用ECharts对系统数据详情，用户邮件增长可视化显示
+- **📈 Visualisasi Data**: Pakai ECharts buat nampilin detail data sistem, pertumbuhan user, dan email
 
-- **🎨 个性化设置**：可以自定义网站标题，登录背景，透明度
+- **🎨 Custom Sesuka Lo**: Judul website, background login, dan transparansinya bisa diatur sendiri
 
-- **🤖 人机验证**：集成Turnstile人机验证，防止人机批量注册
+- **🤖 Verifikasi Manusia**: Terintegrasi Turnstile buat nahan bot-bot yang coba daftar massal
 
-- **📜 更多功能**：正在开发中...
+- **📜 Fitur Lain**: Masih dikembangin terus...
 
 
 
-## 技术栈
+## Tech Stack
 
-- **平台**：[Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- **Platform**: [Cloudflare Workers](https://developers.cloudflare.com/workers/)
 
-- **Web框架**：[Hono](https://hono.dev/)
+- **Web Framework**: [Hono](https://hono.dev/)
 
-- **ORM：**[Drizzle](https://orm.drizzle.team/)
+- **ORM**: [Drizzle](https://orm.drizzle.team/)
 
-- **前端框架**：[Vue3](https://vuejs.org/) 
+- **Frontend Framework**: [Vue3](https://vuejs.org/)
 
-- **UI框架**：[Element Plus](https://element-plus.org/) 
+- **UI Framework**: [Element Plus](https://element-plus.org/)
 
-- **邮件发送：** [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
+- **Kirim Email**: [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
 
-- **缓存**：[Cloudflare KV](https://developers.cloudflare.com/kv/)
+- **Cache**: [Cloudflare KV](https://developers.cloudflare.com/kv/)
 
-- **数据库**：[Cloudflare D1](https://developers.cloudflare.com/d1/)
+- **Database**: [Cloudflare D1](https://developers.cloudflare.com/d1/)
 
-- **文件存储**：[Cloudflare R2](https://developers.cloudflare.com/r2/)
+- **File Storage**: [Cloudflare R2](https://developers.cloudflare.com/r2/)
 
-## 目录结构
+## Struktur Folder
 
 ```
 cloud-mail
-├── mail-worker                    # worker后端项目
+├── mail-worker                    # project backend worker
 │   ├── src
-│   │   ├── api                    # api接口层
-│   │   ├── const                  # 项目常量
-│   │   ├── dao                    # 数据访问层
-│   │   ├── email                  # 邮件处理接收
-│   │   ├── entity                 # 数据库实体
-│   │   ├── error                  # 自定义异常
-│   │   ├── hono                   # web框架配置、拦截器、全局异常等
-│   │   ├── i18n                   # 语言国际化
-│   │   ├── init                   # 数据库缓存初始化
-│   │   ├── model                  # 响应体数据封装
-│   │   ├── security               # 身份权限认证
-│   │   ├── service                # 业务服务层
-│   │   ├── template               # 消息模板
-│   │   ├── utils                  # 工具类
-│   │   └── index.js               # 入口文件
-│   ├── pageckge.json              # 项目依赖
-│   └── wrangler.toml              # 项目配置
+│   │   ├── api                    # layer API
+│   │   ├── const                  # konstanta project
+│   │   ├── dao                    # data access layer
+│   │   ├── email                  # proses terima kirim email
+│   │   ├── entity                 # entity database
+│   │   ├── error                  # custom exception
+│   │   ├── hono                   # konfigurasi web framework, interceptor, global exception, dll
+│   │   ├── i18n                   # internasionalisasi bahasa
+│   │   ├── init                   # inisialisasi database & cache
+│   │   ├── model                  # pembungkus data response
+│   │   ├── security               # autentikasi & permission
+│   │   ├── service                # layer business service
+│   │   ├── template               # template pesan
+│   │   ├── utils                  # utility
+│   │   └── index.js               # entry point
+│   ├── package.json               # dependency project
+│   └── wrangler.toml              # konfigurasi project
 │
-├── mail-vue                       # vue前端项目
+├── mail-vue                       # project frontend vue
 │   ├── src
-│   │   ├── axios                  # axios配置
-│   │   ├── components             # 自定义组件
-│   │   ├── echarts                # echarts组件导入
-│   │   ├── i18n                   # 语言国际化
-│   │   ├── init                   # 入站初始化
-│   │   ├── layout                 # 主体布局组件
-│   │   ├── perm                   # 权限认证
-│   │   ├── request                # api接口
-│   │   ├── router                 # 路由配置
-│   │   ├── store                  # 全局状态管理
-│   │   ├── utils                  # 工具类
-│   │   ├── views                  # 页面组件
-│   │   ├── app.vue                # 入口组件
-│   │   ├── main.js                # 入口js
-│   │   └── style.css              # 全局css
-│   ├── package.json               # 项目依赖
-└── └── env.release                # 项目配置
+│   │   ├── axios                  # konfigurasi axios
+│   │   ├── components             # komponen custom
+│   │   ├── echarts                # import komponen echarts
+│   │   ├── i18n                   # internasionalisasi bahasa
+│   │   ├── init                   # inisialisasi awal
+│   │   ├── layout                 # komponen layout utama
+│   │   ├── perm                   # permission & auth
+│   │   ├── request                # API request
+│   │   ├── router                 # konfigurasi route
+│   │   ├── store                  # state management global
+│   │   ├── utils                  # utility
+│   │   ├── views                  # komponen halaman
+│   │   ├── App.vue                # komponen entry
+│   │   ├── main.js                # entry JS
+│   │   └── style.css              # CSS global
+│   ├── package.json               # dependency project
+└── └── env.release                # konfigurasi project
 ```
 
-## 许可证
+## Lisensi
 
-本项目采用 [MIT](LICENSE) 许可证
+Project ini pakai lisensi [MIT](LICENSE).

@@ -27,16 +27,16 @@
                 <span class="code" @click="copyCode(item.code)">{{ item.code }}</span>
               </div>
               <div class="info-left-item">
-                <div>{{ $t('remainingUses') }}：</div>
+                <div>{{ $t('remainingUses') }}: </div>
                 <div v-if="item.count">{{ item.count }}</div>
                 <el-tag v-else type="danger">{{ $t('exhausted') }}</el-tag>
               </div>
               <div class="info-left-item">
-                <div>{{ $t('roleDesc') }}：</div>
+                <div>{{ $t('roleDesc') }}: </div>
                 <el-tag>{{ item.roleName }}</el-tag>
               </div>
               <div class="info-left-item">
-                <div>{{ $t('validUntil') }}：</div>
+                <div>{{ $t('validUntil') }}: </div>
                 <div v-if="item.expireTime">{{ formatExpireTime(item.expireTime) }}</div>
                 <el-tag v-else type="danger">{{ $t('expired') }}</el-tag>
               </div>
@@ -206,9 +206,9 @@ function formatUserCreateTime(regKey) {
   } else {
 
     if (expireYear === currentYear) {
-      return createTime.format('M月D日 HH:mm');
+      return createTime.format('D MMM HH:mm');
     } else {
-      return createTime.format('YYYY年M月D日 HH:mm');
+      return createTime.format('D MMM YYYY HH:mm');
     }
 
   }
@@ -233,8 +233,8 @@ function formatExpireTime(expireTime) {
   } else {
 
     return expireYear === currentYear
-        ? expireDate.format('M月D日')
-        : expireDate.format('YYYY年M月D日');
+        ? expireDate.format('D MMM')
+        : expireDate.format('D MMM YYYY');
 
   }
 }
@@ -271,9 +271,9 @@ async function copyCode(code) {
       plain: true,
     })
   } catch (err) {
-    console.error('复制失败:', err);
+    console.error('gagal copy:', err);
     ElMessage({
-      message: '复制失败',
+      message: 'gagal copy',
       type: 'error',
       plain: true,
     })

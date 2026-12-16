@@ -161,7 +161,7 @@ export async function email(message, env, ctx) {
 
 		emailRow = await emailService.completeReceive({ env }, account ? emailConst.status.RECEIVE : emailConst.status.NOONE, emailRow.emailId);
 
-		// 有账号才推个人收件箱；无人收件（无 account / userId=0）只推全部邮件。
+		// Push ke inbox pribadi cuma kalau ada akun; kalau nggak ada yang nerima (tanpa account / userId=0), cuma push ke semua email.
 		notifyMailWs(env, ctx, emailRow);
 
 		if (ruleType === settingConst.ruleType.RULE) {
@@ -173,12 +173,12 @@ export async function email(message, env, ctx) {
 			}
 		}
 
-		//转发到TG
+		// Forward ke TG
 		if (tgBotStatus === settingConst.tgBotStatus.OPEN && tgChatId) {
 			await telegramService.sendEmailToBot({ env }, emailRow)
 		}
 
-		//转发到其他邮箱
+		// Forward ke email lain
 		if (forwardStatus === settingConst.forwardStatus.OPEN && forwardEmail) {
 
 			const emails = forwardEmail.split(',');
@@ -188,20 +188,20 @@ export async function email(message, env, ctx) {
 				try {
 					await message.forward(email);
 				} catch (e) {
-					console.error(`转发邮箱 ${email} 失败：`, e);
+					console.error(`Forward email ${email} gagal: `, e);
 				}
 
 			}));
 
 		}
 
-		//转发到 Webhook
+		// Forward ke Webhook
 		if (webhookStatus === settingConst.webhookStatus.OPEN && webhookUrl) {
 			await webhookService.sendEmail({ env }, emailRow, webhookUrl, webhookRetry, webhookSecret);
 		}
 
 	} catch (e) {
-		console.error('邮件接收异常: ', e);
+		console.error('Error terima email: ', e);
 		throw e
 	}
 }

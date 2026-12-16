@@ -1,7 +1,7 @@
 <p align="center">
     <img src="doc/demo/logo.png" width="80px" />
     <h1 align="center">Cloud Mail</h1>
-    <p align="center">An all-in-one email service platform powered by Cloudflare</p>
+    <p align="center"><strong>Platform email all-in-one yang jalan di Cloudflare, gitu</strong></p>
     <p align="center">
         <a href="https://www.cloudflare.com/" target="_blank">
             <img src="https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&amp;color=F38020&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare" />
@@ -14,8 +14,7 @@
         </a>
     </p>
     <p align="center">
-        <a href="https://skymail.ink">デモサイト</a> · <a href="https://docs.skymail.ink/en/">デプロイガイド</a> ·
-        <a href="/README.md">简体中文</a> | <a href="/README-en.md">English</a> | 日本語
+        <a href="https://skymail.ink">Demo Online</a> · <a href="https://docs.skymail.ink">Dokumentasi Deploy</a>
     </p>
     <p align="center">
         <a href="https://trendshift.io/repositories/20459" target="_blank" >
@@ -27,106 +26,107 @@
     </p>
 </p>
 
-## 概要
-ドメインが 1 つあれば、大手メールサービスのように複数の異なるメールアドレスを作成できます。このプロジェクトは Cloudflare Workers にデプロイできるため、サーバー費用を抑えながら自分専用のメールサービスを構築できます。
-## プロジェクトのスクリーンショット
+## Kenalan Dulu Sih
 
-| ![](/doc/demo/en/demo.jpg)  | ![](/doc/demo/en/demo1.jpg) |
-|-----------------------------|-----------------------------|
-| ![](/doc/demo/en/demo2.jpg) | ![](/doc/demo/en/demo3.jpg) |
+Cuma butuh satu domain, lo udah bisa bikin banyak email beda-beda — mirip-mirip platform email gede pada umumnya, gitu. Project ini bisa di-deploy ke Cloudflare Workers, jadi biaya server lo bisa ditekan dan email service pribadi lo langsung jalan.
 
-## 機能
+## Tampilan Project
 
-- **💰 低コスト**: サーバー不要で、Cloudflare Workers にデプロイしてコストを抑えられます。
+| ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
+|--------------------------|--------------------------|
+| ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
 
-- **💻 レスポンシブデザイン**: デスクトップとほとんどのモバイルブラウザに自動で対応します。
+## Fitur-Fitur
 
-- **📧 メール送信**: Cloudflare Email と Resend を統合し、メールを送信できます。
+- **💰 Murah Meriah**: Bisa di-deploy ke Cloudflare Workers, jadi ongkos server nggak bikin kantong bolong
 
-- **🛡️ 管理者機能**: RBAC ベースのアクセス制御により、ユーザーとメールを管理できます。
+- **💻 Responsif Banget**: Layout-nya otomatis nyesuain di PC dan hampir semua browser HP
 
-- **📦 添付ファイル対応**: 添付ファイルを送受信でき、R2 オブジェクトストレージで保存・ダウンロードします。
+- **📧 Kirim Email**: Udah terintegrasi sama Cloudflare Email dan Resend buat kirim email, support kirim massal juga
 
-- **🔔 メールプッシュ**: 受信したメールを Telegram ボットやほかのメールプロバイダーに転送できます。
+- **🛡️ Fitur Admin**: Bisa ngatur user dan email, ada RBAC permission control buat ngatur akses fitur dan resource
 
-- **📡 オープン API**: API によるユーザーの一括作成と、複数条件でのメール検索に対応しています
+- **📦 Lampiran Masuk Keluar**: Support kirim-terima attachment, filenya disimpen di R2 object storage buat di-download
 
-- **🔢 認証コードの認識**: Workers AI で認証コードを自動検出します
+- **🔔 Push Email**: Email yang masuk bisa langsung diterusin ke bot Telegram atau email provider lain
 
-- **📈 データの可視化**: ECharts を使い、ユーザーやメールの増加などのシステムデータを可視化します。
+- **📡 Open API**: Bisa pakai API buat bikin user massal dan cari email berdasarkan banyak kondisi
 
-- **🎨 パーソナライズ**: サイトのタイトル、ログイン画面の背景、透明度をカスタマイズできます。
+- **🔢 Deteksi Kode Verifikasi**: Pakai Workers AI, otomatis ngenalin kode verifikasi di email
 
-- **🤖 CAPTCHA**: Turnstile CAPTCHA を統合し、自動登録を防止します。
+- **📈 Visualisasi Data**: Pakai ECharts buat nampilin detail data sistem, pertumbuhan user, dan email
 
-- **📜 その他の機能**: 開発中です...
+- **🎨 Custom Sesuka Lo**: Judul website, background login, dan transparansinya bisa diatur sendiri
 
-## 技術スタック
+- **🤖 Verifikasi Manusia**: Terintegrasi Turnstile buat nahan bot-bot yang coba daftar massal
 
-- **プラットフォーム**: [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+- **📜 Fitur Lain**: Masih dikembangin terus...
 
-- **Web フレームワーク**: [Hono](https://hono.dev/)
+## Tech Stack
+
+- **Platform**: [Cloudflare Workers](https://developers.cloudflare.com/workers/)
+
+- **Web Framework**: [Hono](https://hono.dev/)
 
 - **ORM**: [Drizzle](https://orm.drizzle.team/)
 
-- **フロントエンドフレームワーク**: [Vue3](https://vuejs.org/)
+- **Frontend Framework**: [Vue3](https://vuejs.org/)
 
-- **UI フレームワーク**: [Element Plus](https://element-plus.org/)
+- **UI Framework**: [Element Plus](https://element-plus.org/)
 
-- **メール送信**: [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
+- **Kirim Email**: [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
 
-- **キャッシュ**: [Cloudflare KV](https://developers.cloudflare.com/kv/)
+- **Cache**: [Cloudflare KV](https://developers.cloudflare.com/kv/)
 
-- **データベース**: [Cloudflare D1](https://developers.cloudflare.com/d1/)
+- **Database**: [Cloudflare D1](https://developers.cloudflare.com/d1/)
 
-- **ファイルストレージ**: [Cloudflare R2](https://developers.cloudflare.com/r2/)
+- **File Storage**: [Cloudflare R2](https://developers.cloudflare.com/r2/)
 
-## プロジェクト構成
+## Struktur Folder
 
 ```
 cloud-mail
-├── mail-worker                    # Backend worker project
+├── mail-worker                    # project backend worker
 │   ├── src
-│   │   ├── api                    # API layer
-│   │   ├── const                  # Project constants
-│   │   ├── dao                    # Data access layer
-│   │   ├── email                  # Email processing and handling
-│   │   ├── entity                 # Database entities
-│   │   ├── error                  # Custom exceptions
-│   │   ├── hono                   # Web framework, middleware, error handling
-│   │   ├── i18n                   # Internationalization
-│   │   ├── init                   # Database and cache initialization
-│   │   ├── model                  # Response data models
-│   │   ├── security               # Authentication and authorization
-│   │   ├── service                # Business logic layer
-│   │   ├── template               # Message templates
-│   │   ├── utils                  # Utility functions
-│   │   └── index.js               # Entry point
-│   ├── package.json               # Project dependencies
-│   └── wrangler.toml              # Project configuration
+│   │   ├── api                    # layer API
+│   │   ├── const                  # konstanta project
+│   │   ├── dao                    # data access layer
+│   │   ├── email                  # proses terima kirim email
+│   │   ├── entity                 # entity database
+│   │   ├── error                  # custom exception
+│   │   ├── hono                   # konfigurasi web framework, interceptor, global exception, dll
+│   │   ├── i18n                   # internasionalisasi bahasa
+│   │   ├── init                   # inisialisasi database & cache
+│   │   ├── model                  # pembungkus data response
+│   │   ├── security               # autentikasi & permission
+│   │   ├── service                # layer business service
+│   │   ├── template               # template pesan
+│   │   ├── utils                  # utility
+│   │   └── index.js               # entry point
+│   ├── package.json               # dependency project
+│   └── wrangler.toml              # konfigurasi project
 │
-├── mail-vue                       # Frontend Vue project
+├── mail-vue                       # project frontend vue
 │   ├── src
-│   │   ├── axios                  # Axios configuration
-│   │   ├── components             # Custom components
-│   │   ├── echarts                # ECharts integration
-│   │   ├── i18n                   # Internationalization
-│   │   ├── init                   # Startup initialization
-│   │   ├── layout                 # Main layout components
-│   │   ├── perm                   # Permissions and access control
-│   │   ├── request                # API request layer
-│   │   ├── router                 # Router configuration
-│   │   ├── store                  # Global state management
-│   │   ├── utils                  # Utility functions
-│   │   ├── views                  # Page components
-│   │   ├── app.vue                # Root component
-│   │   ├── main.js                # Entry JS file
-│   │   └── style.css              # Global styles
-│   ├── package.json               # Project dependencies
-└── └── env.release                # Environment configuration
-
+│   │   ├── axios                  # konfigurasi axios
+│   │   ├── components             # komponen custom
+│   │   ├── echarts                # import komponen echarts
+│   │   ├── i18n                   # internasionalisasi bahasa
+│   │   ├── init                   # inisialisasi awal
+│   │   ├── layout                 # komponen layout utama
+│   │   ├── perm                   # permission & auth
+│   │   ├── request                # API request
+│   │   ├── router                 # konfigurasi route
+│   │   ├── store                  # state management global
+│   │   ├── utils                  # utility
+│   │   ├── views                  # komponen halaman
+│   │   ├── App.vue                # komponen entry
+│   │   ├── main.js                # entry JS
+│   │   └── style.css              # CSS global
+│   ├── package.json               # dependency project
+└── └── env.release                # konfigurasi project
 ```
 
-## ライセンス
+## Lisensi
 
-このプロジェクトは [MIT](LICENSE) ライセンスの下で公開されています。
+Project ini pakai lisensi [MIT](LICENSE).

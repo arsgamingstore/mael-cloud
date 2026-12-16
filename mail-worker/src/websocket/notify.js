@@ -1,9 +1,9 @@
-// 全部邮件页共用的 Durable Object 名；个人收件箱用 userId。
+// Nama Durable Object yang dipakai bareng halaman semua email; inbox pribadi pakai userId.
 export const ALL_EMAIL_HUB = 'all-email';
 
-// 新邮件入库后推送：有 userId 则通知该用户收件箱；始终通知全部邮件通道。
-// 无人收件时 userId 为 0，没有个人收件箱，只推全部邮件。
-// 失败不影响收信，用 waitUntil 挂到当前 Worker 生命周期。
+// Push setelah email baru masuk DB: kalau ada userId, kabarin inbox user itu; channel semua email selalu dikabarin.
+// Kalau nggak ada yang nerima, userId = 0, nggak ada inbox pribadi, jadi cuma push ke semua email.
+// Gagal nggak mengganggu penerimaan email, pakai waitUntil biar nempel ke lifecycle Worker saat ini.
 export function notifyMailWs(env, ctx, emailRow) {
 	if (!env?.ws) {
 		return;
@@ -33,7 +33,7 @@ export function notifyMailWs(env, ctx, emailRow) {
 	}
 }
 
-// Hono 请求里取 executionCtx 再推送（站内互发走 HTTP，没有独立的 email handler ctx）。
+// Ambil executionCtx dari request Hono baru push (kirim antar pengguna lewat HTTP, nggak ada ctx email handler sendiri).
 export function notifyMailWsFromContext(c, emailRow) {
 	let ctx;
 	try {

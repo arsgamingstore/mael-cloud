@@ -170,7 +170,7 @@ function tryMarkRead() {
   const current = email.value
   if (!current?.emailId || current.unread !== EmailUnreadEnum.UNREAD) return
 
-  // 等详情数据就绪（detailMap 已写入，或正文已有内容）再标已读
+  // tunggu detail-nya siap (detailMap udah keisi, atau body email udah ada isi) baru tandain udah dibaca
   const full = emailStore.detailMap[current.emailId]
   const detailReady = !!full || !!(current.content || current.text)
   if (!detailReady) return
@@ -544,8 +544,8 @@ const handleDelete = () => {
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--message-block-color); /* 半透明黑色蒙层 */
-  pointer-events: none; /* 不影响点击 */
+  background: var(--message-block-color); /* overlay hitam semi-transparan */
+  pointer-events: none; /* biar klik tetap tembus */
 }
 
 .email-text {

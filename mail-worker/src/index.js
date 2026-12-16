@@ -8,18 +8,18 @@ import oauthService from './service/oauth-service';
 import analysisService from './service/analysis-service';
 import { handleWsUpgrade } from './websocket/connect';
 import proxyService from './service/proxy-service';
-export { MailHub } from './websocket/hub'; // Durable Object 必须从 Worker 入口导出
+export { MailHub } from './websocket/hub'; // Durable Object wajib diexport dari entry point Worker
 export default {
 	 async fetch(req, env, ctx) {
 
 		const url = new URL(req.url)
 
-		// WebSocket：浏览器连 /realtime，转到 MailHub Durable Object
+		// WebSocket: browser connect ke /realtime, diterusin ke MailHub Durable Object
 		if (url.pathname === '/realtime') {
 			return handleWsUpgrade(req, env);
 		}
 
-		// 邮件图片代理：验证邮件正文包含目标 URL 后，由 Worker 代拉图片。
+		// Proxy gambar email: setelah verifikasi body email mengandung URL target, Worker yang ambil gambarnya.
 		if (url.pathname === '/proxy') {
 			return proxyService.fetchImage({ env }, url.searchParams);
 		}

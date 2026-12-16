@@ -1,12 +1,12 @@
 import dayjs from 'dayjs'
-import 'dayjs/locale/zh-cn'
+import 'dayjs/locale/id'
 import utc from 'dayjs/plugin/utc'
 import timezone from 'dayjs/plugin/timezone'
 import {useSettingStore} from "@/store/setting.js";
 const settingStore = useSettingStore();
 dayjs.extend(utc)
 dayjs.extend(timezone)
-dayjs.locale(settingStore.lang === 'en' ? 'en' : 'zh-cn')
+dayjs.locale(settingStore.lang === 'en' ? 'en' : 'id')
 const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function fromNow(date) {
@@ -37,19 +37,19 @@ export function fromNow(date) {
     } else {
 
         if (isToday) {
-            if (diffSeconds < 60) return `几秒前`;
-            if (diffMinutes < 60) return `${diffMinutes}分钟前`;
-            if (diffHours >= 1 && diffHours < 2) return '1小时前';
+            if (diffSeconds < 60) return `Barusan`;
+            if (diffMinutes < 60) return `${diffMinutes} menit lalu`;
+            if (diffHours >= 1 && diffHours < 2) return '1 jam lalu';
             return d.format('HH:mm');
         }
         else if (now.subtract(1, 'day').isSame(d, 'day')) {
-            return `昨天 ${d.format('HH:mm')}`;
+            return `Kemarin ${d.format('HH:mm')}`;
         }
         else if (now.subtract(2, 'day').isSame(d, 'day')) {
-            return `前天 ${d.format('HH:mm')}`;
+            return `Kemarin lusa ${d.format('HH:mm')}`;
         }
         return d.year() === now.year()
-            ? d.format('M月D日')
+            ? d.format('D MMM')
             : d.format('YYYY/M/D');
 
     }
@@ -76,7 +76,9 @@ export function formatDetailDate(time) {
             ? d.format('ddd, MMM D, h:mm A')
             : d.format('ddd, MMM D, YYYY, h:mm A');
     } else {
-        return d.format('YYYY年M月D日 ddd AH:mm');
+        return isSameYear
+            ? d.format('dddd, D MMMM HH:mm')
+            : d.format('dddd, D MMMM YYYY HH:mm');
     }
 }
 

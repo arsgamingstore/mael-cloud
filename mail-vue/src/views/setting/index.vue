@@ -42,7 +42,7 @@
             placeholder="Select"
             @change="changeLang"
         >
-          <el-option label="中文" value="zh" @pointerdown.prevent.stop="changeLang('zh')"/>
+          <el-option label="Bahasa Jaksel (Indonesia)" value="id" @pointerdown.prevent.stop="changeLang('id')"/>
           <el-option label="English" value="en" @pointerdown.prevent.stop="changeLang('en')"/>
         </el-select>
       </div>

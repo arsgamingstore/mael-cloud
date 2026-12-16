@@ -419,7 +419,7 @@ watch(scrollbarRef, () => {
   updateHasScrollbar();
 })
 
-// 强制刷新 (itemHeight 更改后虚拟滚动列表不会自己更新)
+// paksa refresh (list virtual scroll nggak auto-update sendiri kalau itemHeight berubah)
 watch(itemHeight, () => {
   keyCount.value ++
 })
@@ -449,7 +449,7 @@ watch(noLoading, (isNoLoading) => {
 })
 
 
-// 监听是否到达底部
+// pantau apakah udah nyampe paling bawah
 watch(() => arrivedState.bottom, (isBottom) => {
   if (isBottom && !loading.value) {
     loadData();
@@ -774,7 +774,7 @@ function handleCheckAllChange(val) {
   isIndeterminate.value = false;
 }
 
-// 获取选中的邮件列表id
+// ambil id email yang lagi dicentang
 function getSelectedMailsIds() {
   return emailList.filter(item => item.checked).map(item => item.emailId);
 }
@@ -1062,7 +1062,7 @@ function renderHighlight(value) {
   }
 
   @media (pointer: coarse) {
-    /* 触屏 */
+    /* layar sentuh */
     user-select: none;
   }
   &.all-email {

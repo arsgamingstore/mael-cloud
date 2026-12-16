@@ -40,8 +40,8 @@ const resendService = {
 		const emailRow = await emailService.updateEmailStatus(c, params)
 
 		if (!emailRow) {
-			// 未知邮件事件（如历史数据、重复投递、测试事件）：记录日志后正常返回，
-			// 避免 Resend 因连续收到 500 而熔断关闭 Webhook
+			// Event email nggak dikenal (misal data lama, kiriman dobel, event tes): catat log terus return normal,
+			// biar Resend nggak mutusin Webhook gara-gara terus-terusan nerima 500
 			console.warn(`resend webhook: unknown email_id ${params.resendEmailId}, type ${body.type}`);
 			return;
 		}

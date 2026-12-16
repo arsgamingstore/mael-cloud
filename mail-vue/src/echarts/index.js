@@ -2,16 +2,16 @@
 import * as echarts from 'echarts/core';
 
 import { BarChart,PieChart,LineChart,GaugeChart} from 'echarts/charts';
-// 引入标题，提示框，直角坐标系，数据集，内置数据转换器组件，组件后缀都为 Component
+// Import komponen title, tooltip, grid/cartesian, dataset, dan data transform bawaan; semua komponen suffix-nya Component
 import {
     TooltipComponent,
     GridComponent,
 } from 'echarts/components';
-// 标签自动布局、全局过渡动画等特性
-// 引入 Canvas 渲染器，注意引入 CanvasRenderer 或者 SVGRenderer 是必须的一步
+// Fitur kayak auto layout label, animasi transisi global, dll.
+// Import renderer Canvas; ingat, import CanvasRenderer atau SVGRenderer itu wajib.
 import { CanvasRenderer } from 'echarts/renderers';
 import { LegendComponent } from 'echarts/components';
-// 注册必须的组件
+// Daftarin komponen yang dibutuhin
 echarts.use([
     GaugeChart,
     LegendComponent,

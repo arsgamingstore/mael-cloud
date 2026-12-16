@@ -1,10 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
 
-// 每个用户一个实例（按 userId 命名），全部邮件共用 ALL_EMAIL_HUB。
-// 使用 Hibernation WebSocket：空闲可休眠，连接仍保持。
+// Satu instance per user (dinamai sesuai userId), semua email pakai bareng ALL_EMAIL_HUB.
+// Pakai Hibernation WebSocket: kalau idle bisa tidur, tapi koneksi tetap nyambung.
 export class MailHub extends DurableObject {
 
-	// 接受浏览器的 WebSocket 升级，接入当前 hub。
+	// Terima upgrade WebSocket dari browser, sambungkan ke hub ini.
 	async fetch(request) {
 		if (request.headers.get('Upgrade')?.toLowerCase() !== 'websocket') {
 			return new Response('Expected WebSocket upgrade', { status: 426 });
@@ -15,7 +15,7 @@ export class MailHub extends DurableObject {
 		return new Response(null, { status: 101, webSocket: pair[0] });
 	}
 
-	// 向本 hub 上所有连接推送新邮件摘要。出站消息不计请求。
+	// Push ringkasan email baru ke semua koneksi di hub ini. Pesan keluar nggak dihitung request.
 	async notify(payload) {
 		const message = JSON.stringify(payload);
 		for (const socket of this.ctx.getWebSockets()) {
@@ -27,7 +27,7 @@ export class MailHub extends DurableObject {
 		}
 	}
 
-	// 处理客户端心跳：ping / { type: 'ping' } 回 pong，避免中间代理掐线。
+	// Tangani heartbeat client: ping / { type: 'ping' } dibalas pong, biar proxy di tengah nggak mutusin koneksi.
 	async webSocketMessage(socket, message) {
 		if (message === 'ping') {
 			socket.send('pong');
@@ -46,7 +46,7 @@ export class MailHub extends DurableObject {
 		}
 	}
 
-	// 客户端断开时关闭服务端套接字，便于对象休眠。
+	// Waktu client disconnect, tutup socket server biar objeknya gampang tidur.
 	async webSocketClose(socket) {
 		socket.close();
 	}

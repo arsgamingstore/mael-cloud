@@ -4,7 +4,7 @@ export default function emailHtmlTemplate(html) {
 
 	const { document } = parseHTML(html);
 	document.querySelectorAll('script').forEach(script => script.remove());
-	// 去掉内联事件和 javascript: 伪协议，避免 innerHTML 后再执行。
+	// Buang inline event dan pseudo-protocol javascript:, biar nggak keeksekusi setelah innerHTML.
 	document.querySelectorAll('*').forEach(el => {
 		for (const name of el.getAttributeNames()) {
 			const lower = name.toLowerCase();
@@ -42,7 +42,7 @@ export default function emailHtmlTemplate(html) {
         		padding: 15px 10px;
             width: 100%;
             height: 100%;
-            overflow: auto; /* 改为 auto 允许滚动 */
+            overflow: auto; /* ganti ke auto biar bisa scroll */
             font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
@@ -63,15 +63,15 @@ export default function emailHtmlTemplate(html) {
             const container = document.getElementById('container');
             const shadowRoot = container.attachShadow({ mode: 'open' });
 
-            // 提取 <body> 的 style 属性
+            // Ambil atribut style dari <body>
             const bodyStyleRegex = /<body[^>]*style="([^"]*)"[^>]*>/i;
             const bodyStyleMatch = html.match(bodyStyleRegex);
             const bodyStyle = bodyStyleMatch ? bodyStyleMatch[1] : '';
 
-            // 移除 <body> 标签
+            // Hapus tag <body>
             const cleanedHtml = html.replace(/<\\/?body[^>]*>/gi, '');
 
-            // 渲染内容
+            // Render konten
             shadowRoot.innerHTML = \`
                 <style>
                     :host {
@@ -84,7 +84,7 @@ export default function emailHtmlTemplate(html) {
                         line-height: 1.5;
                         color: #13181D;
                         word-break: break-word;
-                        overflow: auto; /* 添加滚动 */
+                        overflow: auto; /* tambahin scroll */
                     }
 
                     h1, h2, h3, h4 {
@@ -106,7 +106,7 @@ export default function emailHtmlTemplate(html) {
                         width: fit-content;
                         height: fit-content;
                         min-width: 100%;
-                        \${bodyStyle ? bodyStyle : ''} /* 注入 body 的 style */
+                        \${bodyStyle ? bodyStyle : ''} /* inject style dari body */
                     }
 
                     img:not(table img) {
@@ -119,7 +119,7 @@ export default function emailHtmlTemplate(html) {
                 </div>
             \`;
 
-            // 自动缩放
+            // Auto scale
             autoScale(shadowRoot, container);
         }
 
@@ -143,10 +143,10 @@ export default function emailHtmlTemplate(html) {
             hostElement.style.zoom = scale;
         }
 
-        // 使用示例
+        // Contoh penggunaan
         const exampleHtml = ${safeHtmlJson};
 
-        // 渲染HTML
+        // Render HTML
         renderHTML(exampleHtml);
     </script>
 </body>

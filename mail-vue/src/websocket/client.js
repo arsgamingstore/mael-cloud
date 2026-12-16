@@ -1,18 +1,18 @@
-// 收件箱 / 全部邮件的 WebSocket 客户端。
-// 连接期间靠推送刷新列表；断开后指数退避重连（1s、2s、4s… 最长 30s），重连成功后补拉，不再按间隔轮询。
+// Client WebSocket buat Inbox / Semua Email.
+// Selama konek, list di-refresh lewat push; kalau putus, reconnect pakai exponential backoff (1s, 2s, 4s… maksimal 30s), setelah reconnect sukses tarik ulang, nggak polling per interval lagi.
 const HEARTBEAT_MS = 25_000;
 const RECONNECT_MAX_MS = 30_000;
 const PULL_DEBOUNCE_MS = 150;
-// 与 Worker 约定：鉴权 / Origin / 全部邮件权限失败时用此关闭码，不再重连。
+// Kesepakatan sama Worker: kalau auth / Origin / izin semua email gagal, pakai close code ini, nggak reconnect lagi.
 const CLOSE_UNAUTHORIZED = 4401;
 
-// autoRefresh：1 关闭，其它（含 2）开启。
+// autoRefresh: 1 = mati, selain itu (termasuk 2) = nyala.
 export function isAutoRefreshEnabled(value) {
 	return Number(value) !== 1;
 }
 
-// 创建一个作用域的实时连接。
-// scope=inbox 连用户 hub；scope=all-email 连共享 hub。
+// Bikin koneksi realtime buat satu scope.
+// scope=inbox nyambung ke hub user; scope=all-email nyambung ke hub sharing.
 export function createWsClient(scope) {
 	let options = null;
 	let socket = null;
@@ -26,7 +26,7 @@ export function createWsClient(scope) {
 	let authRejected = false;
 	let reconnectAttempt = 0;
 
-	// 登录后开始连接；opts.isEnabled / onMessage / onReconnect。
+// Mulai konek setelah login; opts.isEnabled / onMessage / onReconnect.
 	function start(opts) {
 		options = opts;
 		hasConnected = false;
@@ -40,14 +40,14 @@ export function createWsClient(scope) {
 		sync();
 	}
 
-	// 离开页面或登出时关闭连接。
+// Tutup koneksi pas keluar halaman atau logout.
 	function stop() {
 		options = null;
 		clearPullTimer();
 		disconnect();
 	}
 
-	// 按自动刷新开关决定连接或断开。
+// Konek atau putus sesuai toggle auto refresh.
 	function sync() {
 		if (shouldConnect()) {
 			connect();
@@ -64,7 +64,7 @@ export function createWsClient(scope) {
 		return localStorage.getItem('token') || '';
 	}
 
-	// 从 VITE_BASE_URL 拼 ws(s) 地址，token 放 query（浏览器 WebSocket 不能自定义头）。
+// Rakit alamat ws(s) dari VITE_BASE_URL, token ditaruh di query (WebSocket browser nggak bisa custom header).
 	function getWsUrl() {
 		const token = getToken();
 		if (!token) {
@@ -86,7 +86,7 @@ export function createWsClient(scope) {
 		document.addEventListener('visibilitychange', onVisibilityChange);
 	}
 
-	// 其它标签页登录/登出后，本页跟着重连或断开。
+// Kalau tab lain login/logout, halaman ini ikut reconnect atau putus.
 	function onStorageChange() {
 		if (sessionToken === getToken()) {
 			return;
@@ -98,7 +98,7 @@ export function createWsClient(scope) {
 		sync();
 	}
 
-	// 标签页回到前台且未连接时尝试重连；补拉只在 onopen 里做。
+// Pas tab balik ke depan dan belum konek, coba reconnect; tarik ulang cuma dilakukan di onopen.
 	function onVisibilityChange() {
 		if (document.visibilityState !== 'visible') {
 			return;
@@ -191,7 +191,7 @@ export function createWsClient(scope) {
 		setConnected(false);
 	}
 
-	// 断开后指数退避：1s、2s、4s… 封顶 30s。
+// Setelah putus pakai exponential backoff: 1s, 2s, 4s… mentok di 30s.
 	function scheduleReconnect() {
 		if (!shouldConnect() || reconnectTimer) {
 			return;
@@ -214,7 +214,7 @@ export function createWsClient(scope) {
 		connected = value;
 	}
 
-	// 重连后防抖补拉，避免漏掉断开窗口里的新信。
+// Debounce tarik ulang setelah reconnect, biar nggak kelewatan email baru yang masuk pas koneksi putus.
 	function schedulePull() {
 		if (!options?.onReconnect) {
 			return;
@@ -247,7 +247,7 @@ export function createWsClient(scope) {
 		}
 	}
 
-	// 手动刷新列表成功后：退避清零；还没连上就马上再连。
+// Setelah refresh list manual sukses: backoff di-reset; kalau belum konek langsung reconnect.
 	function retryNow() {
 		reconnectAttempt = 0;
 		if (!shouldConnect() || connected) {

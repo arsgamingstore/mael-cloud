@@ -1,27 +1,32 @@
 import i18next from 'i18next';
-import zh from './zh.js'
+import id from './id.js'
 import en from './en.js'
 import app from '../hono/hono';
-
-app.use('*', async (c, next) => {
-	const lang = c.req.header('accept-language')?.split('-')[0] || 'en'
-	i18next.init({
-		lng: lang,
-	});
-	return await next()
-})
 
 const resources = {
 	en: {
 		translation: en
 	},
-	zh: {
-		translation: zh,
+	id: {
+		translation: id,
 	},
 };
 
+app.use('*', async (c, next) => {
+	let lang = c.req.header('accept-language')?.split('-')[0] || 'id'
+	if (lang !== 'en') {
+		lang = 'id'
+	}
+	i18next.init({
+		lng: lang,
+		fallbackLng: 'id',
+		resources,
+	});
+	return await next()
+})
+
 i18next.init({
-	fallbackLng: 'en',
+	fallbackLng: 'id',
 	resources,
 });
 

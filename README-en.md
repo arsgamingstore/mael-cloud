@@ -1,7 +1,7 @@
 <p align="center">
     <img src="doc/demo/logo.png" width="80px" />
     <h1 align="center">Cloud Mail</h1>
-    <p align="center">An all-in-one email service platform powered by Cloudflare</p>
+    <p align="center"><strong>Platform email all-in-one yang jalan di Cloudflare, gitu</strong></p>
     <p align="center">
         <a href="https://www.cloudflare.com/" target="_blank">
             <img src="https://img.shields.io/badge/Cloudflare-F38020?labelColor=F38020&amp;color=F38020&amp;logo=cloudflare&amp;logoColor=white" alt="Cloudflare" />
@@ -14,8 +14,7 @@
         </a>
     </p>
     <p align="center">
-        <a href="https://skymail.ink">Live Demo</a> · <a href="https://docs.skymail.ink/en/">Deployment Guide</a> ·
-        <a href="/README.md">简体中文</a> | English | <a href="/README-ja.md">日本語</a>
+        <a href="https://skymail.ink">Demo Online</a> · <a href="https://docs.skymail.ink">Dokumentasi Deploy</a>
     </p>
     <p align="center">
         <a href="https://trendshift.io/repositories/20459" target="_blank" >
@@ -27,39 +26,41 @@
     </p>
 </p>
 
-## Description
-With only one domain, you can create multiple different email addresses, similar to major email platforms. This project can be deployed on Cloudflare Workers to reduce server costs and build your own email service.
-## Project Showcase
+## Kenalan Dulu Sih
+
+Cuma butuh satu domain, lo udah bisa bikin banyak email beda-beda — mirip-mirip platform email gede pada umumnya, gitu. Project ini bisa di-deploy ke Cloudflare Workers, jadi biaya server lo bisa ditekan dan email service pribadi lo langsung jalan.
+
+## Tampilan Project
 
 | ![](/doc/demo/en/demo.jpg)  | ![](/doc/demo/en/demo1.jpg) |
 |-----------------------------|-----------------------------|
 | ![](/doc/demo/en/demo2.jpg) | ![](/doc/demo/en/demo3.jpg) |
 
-## Features
+## Fitur-Fitur
 
-- **💰 Low-Cost Usage**: No server required — deploy to Cloudflare Workers to reduce costs.
+- **💰 Murah Meriah**: Bisa di-deploy ke Cloudflare Workers, jadi ongkos server nggak bikin kantong bolong
 
-- **💻 Responsive Design**: Automatically adapts to both desktop and most mobile browsers.
+- **💻 Responsif Banget**: Layout-nya otomatis nyesuain di PC dan hampir semua browser HP
 
-- **📧 Email Sending**: Integrated with Cloudflare Email and Resend for sending email.
+- **📧 Kirim Email**: Udah terintegrasi sama Cloudflare Email dan Resend buat kirim email, support kirim massal juga
 
-- **🛡️ Admin Features**: Admin controls for user and email management with RBAC-based access control.
+- **🛡️ Fitur Admin**: Bisa ngatur user dan email, ada RBAC permission control buat ngatur akses fitur dan resource
 
-- **📦 Attachment Support**: Send and receive attachments, stored and downloaded via R2 object storage.
+- **📦 Lampiran Masuk Keluar**: Support kirim-terima attachment, filenya disimpen di R2 object storage buat di-download
 
-- **🔔 Email Push**: Forward received emails to Telegram bots or other email providers.
+- **🔔 Push Email**: Email yang masuk bisa langsung diterusin ke bot Telegram atau email provider lain
 
-- **📡 Open API**: Supports batch user creation via API and multi-condition email queries
+- **📡 Open API**: Bisa pakai API buat bikin user massal dan cari email berdasarkan banyak kondisi
 
-- **🔢 Verification Code Recognition**: Auto-detect codes via Workers AI
+- **🔢 Deteksi Kode Verifikasi**: Pakai Workers AI, otomatis ngenalin kode verifikasi di email
 
-- **📈 Data Visualization**: Use ECharts to visualize system data, including user email growth.
+- **📈 Visualisasi Data**: Pakai ECharts buat nampilin detail data sistem, pertumbuhan user, dan email
 
-- **🎨 Personalization**: Customize website title, login background, and transparency.
+- **🎨 Custom Sesuka Lo**: Judul website, background login, dan transparansinya bisa diatur sendiri
 
-- **🤖 CAPTCHA**: Integrated with Turnstile CAPTCHA to prevent automated registration.
+- **🤖 Verifikasi Manusia**: Terintegrasi Turnstile buat nahan bot-bot yang coba daftar massal
 
-- **📜 More Features**: Under development...
+- **📜 Fitur Lain**: Masih dikembangin terus...
 
 ## Tech Stack
 
@@ -73,7 +74,7 @@ With only one domain, you can create multiple different email addresses, similar
 
 - **UI Framework**: [Element Plus](https://element-plus.org/)
 
-- **Email Sending**: [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
+- **Kirim Email**: [Cloudflare Email](https://developers.cloudflare.com/email-service/) / [Resend](https://resend.com/)
 
 - **Cache**: [Cloudflare KV](https://developers.cloudflare.com/kv/)
 
@@ -81,52 +82,51 @@ With only one domain, you can create multiple different email addresses, similar
 
 - **File Storage**: [Cloudflare R2](https://developers.cloudflare.com/r2/)
 
-## Project Structure
+## Struktur Folder
 
 ```
 cloud-mail
-├── mail-worker                    # Backend worker project
+├── mail-worker                    # project backend worker
 │   ├── src
-│   │   ├── api                    # API layer
-│   │   ├── const                  # Project constants
-│   │   ├── dao                    # Data access layer
-│   │   ├── email                  # Email processing and handling
-│   │   ├── entity                 # Database entities
-│   │   ├── error                  # Custom exceptions
-│   │   ├── hono                   # Web framework, middleware, error handling
-│   │   ├── i18n                   # Internationalization
-│   │   ├── init                   # Database and cache initialization
-│   │   ├── model                  # Response data models
-│   │   ├── security               # Authentication and authorization
-│   │   ├── service                # Business logic layer
-│   │   ├── template               # Message templates
-│   │   ├── utils                  # Utility functions
-│   │   └── index.js               # Entry point
-│   ├── package.json               # Project dependencies
-│   └── wrangler.toml              # Project configuration
+│   │   ├── api                    # layer API
+│   │   ├── const                  # konstanta project
+│   │   ├── dao                    # data access layer
+│   │   ├── email                  # proses terima kirim email
+│   │   ├── entity                 # entity database
+│   │   ├── error                  # custom exception
+│   │   ├── hono                   # konfigurasi web framework, interceptor, global exception, dll
+│   │   ├── i18n                   # internasionalisasi bahasa
+│   │   ├── init                   # inisialisasi database & cache
+│   │   ├── model                  # pembungkus data response
+│   │   ├── security               # autentikasi & permission
+│   │   ├── service                # layer business service
+│   │   ├── template               # template pesan
+│   │   ├── utils                  # utility
+│   │   └── index.js               # entry point
+│   ├── package.json               # dependency project
+│   └── wrangler.toml              # konfigurasi project
 │
-├── mail-vue                       # Frontend Vue project
+├── mail-vue                       # project frontend vue
 │   ├── src
-│   │   ├── axios                  # Axios configuration
-│   │   ├── components             # Custom components
-│   │   ├── echarts                # ECharts integration
-│   │   ├── i18n                   # Internationalization
-│   │   ├── init                   # Startup initialization
-│   │   ├── layout                 # Main layout components
-│   │   ├── perm                   # Permissions and access control
-│   │   ├── request                # API request layer
-│   │   ├── router                 # Router configuration
-│   │   ├── store                  # Global state management
-│   │   ├── utils                  # Utility functions
-│   │   ├── views                  # Page components
-│   │   ├── app.vue                # Root component
-│   │   ├── main.js                # Entry JS file
-│   │   └── style.css              # Global styles
-│   ├── package.json               # Project dependencies
-└── └── env.release                # Environment configuration
-
+│   │   ├── axios                  # konfigurasi axios
+│   │   ├── components             # komponen custom
+│   │   ├── echarts                # import komponen echarts
+│   │   ├── i18n                   # internasionalisasi bahasa
+│   │   ├── init                   # inisialisasi awal
+│   │   ├── layout                 # komponen layout utama
+│   │   ├── perm                   # permission & auth
+│   │   ├── request                # API request
+│   │   ├── router                 # konfigurasi route
+│   │   ├── store                  # state management global
+│   │   ├── utils                  # utility
+│   │   ├── views                  # komponen halaman
+│   │   ├── App.vue                # komponen entry
+│   │   ├── main.js                # entry JS
+│   │   └── style.css              # CSS global
+│   ├── package.json               # dependency project
+└── └── env.release                # konfigurasi project
 ```
 
-## License
+## Lisensi
 
-This project is licensed under the [MIT](LICENSE) license.
+Project ini pakai lisensi [MIT](LICENSE).

@@ -3,7 +3,7 @@ import constant from '../const/constant';
 import KvConst from '../const/kv-const';
 import permService from '../service/perm-service';
 
-// 校验握手 token（query 或 Authorization），确认会话仍在 KV 中。
+// Validasi token handshake (query atau Authorization), pastikan sesinya masih ada di KV.
 export async function getWsUser(env, token) {
 	if (!token) {
 		return null;
@@ -27,7 +27,7 @@ export async function getWsUser(env, token) {
 	return authInfo.user;
 }
 
-// 全部邮件通道：管理员或具备 all-email:query 的用户才能订阅。
+// Channel semua email: cuma admin atau user yang punya all-email:query yang boleh subscribe.
 export async function canWatchAllEmail(env, user) {
 	if (!user?.userId) {
 		return false;
@@ -39,8 +39,8 @@ export async function canWatchAllEmail(env, user) {
 	return keys.includes('all-email:query');
 }
 
-// 校验 Origin，防止其它站点拿 token 连上。
-// 生产要求 host 一致；本地允许 localhost / 127.0.0.1 跨端口（Vite + wrangler）。
+// Validasi Origin, biar situs lain nggak bisa nyambung pakai token.
+// Di production host harus sama; di lokal localhost / 127.0.0.1 boleh beda port (Vite + wrangler).
 export function hasValidWsOrigin(request) {
 	const origin = request.headers.get('Origin');
 	if (!origin) {
