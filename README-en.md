@@ -68,46 +68,46 @@ Project ini juga support deployment ke Cloudflare Workers, jadi bisa lebih hemat
 ## Struktur Direktori (Folder Project)
 
 ```
-cloud-mail
-├── mail-worker                    # project backend worker
+mael-cloud
+├── mail-worker                    # Backend Worker
 │   ├── src
-│   │   ├── api                    # layer API
-│   │   ├── const                  # konstanta project
-│   │   ├── dao                    # data access layer
-│   │   ├── email                  # proses terima kirim email
-│   │   ├── entity                 # entity database
-│   │   ├── error                  # custom exception
-│   │   ├── hono                   # konfigurasi web framework, interceptor, global exception, dll
-│   │   ├── i18n                   # internasionalisasi bahasa
-│   │   ├── init                   # inisialisasi database & cache
-│   │   ├── model                  # pembungkus data response
-│   │   ├── security               # autentikasi & permission
-│   │   ├── service                # layer business service
-│   │   ├── template               # template pesan
-│   │   ├── utils                  # utility
-│   │   └── index.js               # entry point
-│   ├── package.json               # dependency project
-│   └── wrangler.toml              # konfigurasi project
+│   │   ├── api                    # Layer API endpoint
+│   │   ├── const                  # Konstanta project
+│   │   ├── dao                    # Layer akses data
+│   │   ├── email                  # Proses penerimaan dan pengelolaan email
+│   │   ├── entity                 # Entity database
+│   │   ├── error                  # Custom error / exception
+│   │   ├── hono                   # Konfigurasi framework, interceptor, dan global error
+│   │   ├── i18n                   # Internasionalisasi bahasa
+│   │   ├── init                   # Inisialisasi database dan cache
+│   │   ├── model                  # Struktur dan wrapper response data
+│   │   ├── security               # Autentikasi dan otorisasi akses
+│   │   ├── service                # Business logic / layer layanan
+│   │   ├── template               # Template pesan
+│   │   ├── utils                  # Kumpulan utility
+│   │   └── index.js               # Entry point aplikasi
+│   ├── package.json               # Dependency project
+│   └── wrangler.toml              # Konfigurasi project
 │
-├── mail-vue                       # project frontend vue
+├── mail-vue                       # Frontend Vue
 │   ├── src
-│   │   ├── axios                  # konfigurasi axios
-│   │   ├── components             # komponen custom
-│   │   ├── echarts                # import komponen echarts
-│   │   ├── i18n                   # internasionalisasi bahasa
-│   │   ├── init                   # inisialisasi awal
-│   │   ├── layout                 # komponen layout utama
-│   │   ├── perm                   # permission & auth
-│   │   ├── request                # API request
-│   │   ├── router                 # konfigurasi route
-│   │   ├── store                  # state management global
-│   │   ├── utils                  # utility
-│   │   ├── views                  # komponen halaman
-│   │   ├── App.vue                # komponen entry
-│   │   ├── main.js                # entry JS
-│   │   └── style.css              # CSS global
-│   ├── package.json               # dependency project
-└── └── env.release                # konfigurasi project
+│   │   ├── axios                  # Konfigurasi Axios
+│   │   ├── components             # Custom components
+│   │   ├── echarts                # Import komponen ECharts
+│   │   ├── i18n                   # Internasionalisasi bahasa
+│   │   ├── init                   # Inisialisasi aplikasi
+│   │   ├── layout                 # Komponen layout utama
+│   │   ├── perm                   # Manajemen permission
+│   │   ├── request                # API requests
+│   │   ├── router                 # Konfigurasi routing
+│   │   ├── store                  # Global state management
+│   │   ├── utils                  # Kumpulan utility
+│   │   ├── views                  # Komponen halaman
+│   │   ├── App.vue                # Root component
+│   │   ├── main.js                # Entry point JavaScript
+│   │   └── style.css              # Global CSS
+│   ├── package.json               # Dependency project
+│   └── env.release                # Konfigurasi environment
 ```
 
 ## Lisensi
