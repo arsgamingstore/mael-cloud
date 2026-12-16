@@ -29,9 +29,11 @@
 
 ## Sekilas tentang Project
 
-Cuma butuh satu domain, lo udah bisa bikin banyak email beda-beda — mirip-mirip platform email gede pada umumnya, gitu. Project ini bisa di-deploy ke Cloudflare Workers, jadi biaya server lo bisa ditekan dan email service pribadi lo langsung jalan.
+Cukup pakai satu domain aja, lu udah bisa bikin banyak alamat email yang berbeda, mirip kayak layanan email pada umumnya.
 
-## Tampilan Project
+Project ini juga support deployment ke Cloudflare Workers, jadi bisa lebih hemat biaya server sekaligus memungkinkan lu buat punya dan ngejalanin layanan email sendiri.
+
+## Demo Project
 
 | ![](/doc/demo/demo.jpg)  | ![](/doc/demo/demo1.jpg) |
 |--------------------------|--------------------------|
