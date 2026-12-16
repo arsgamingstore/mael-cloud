@@ -3,13 +3,10 @@
     <div class="oauth-loading" :class="oauthLoading ? 'loading-show' : 'loading-hide'">
       <loading/>
     </div>
-    <div id="background-wrap" v-if="!settingStore.settings.background">
-      <div class="x1 cloud"></div>
-      <div class="x2 cloud"></div>
-      <div class="x3 cloud"></div>
-      <div class="x4 cloud"></div>
-      <div class="x5 cloud"></div>
-    </div>
+    <video id="login-background-video" class="login-bg-video" v-if="!settingStore.settings.background"
+           autoplay muted loop playsinline preload="auto">
+      <source src="/media/marin-dark-elegance-1080.mp4" type="video/mp4"/>
+    </video>
     <div v-else :style="background"></div>
     <div class="form-wrapper">
       <div class="container">
@@ -865,6 +862,17 @@ function submitRegister() {
 #background-wrap {
   height: 100%;
   z-index: 0;
+}
+
+.login-bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
 }
 
 @keyframes animateCloud {
