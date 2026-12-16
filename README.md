@@ -39,33 +39,20 @@ Project ini juga support deployment ke Cloudflare Workers, jadi bisa lebih hemat
 |--------------------------|--------------------------|
 | ![](/doc/demo/demo2.jpg) | ![](/doc/demo/demo3.jpg) |
 
-## Fitur-Fitur
+## Fitur-Fitur yang Tersedia
 
-- **💰 Murah Meriah**: Bisa di-deploy ke Cloudflare Workers, jadi ongkos server nggak bikin kantong bolong
-
-- **💻 Responsif Banget**: Layout-nya otomatis nyesuain di PC dan hampir semua browser HP
-
-- **📧 Kirim Email**: Udah terintegrasi sama Cloudflare Email dan Resend buat kirim email, support kirim massal juga
-
-- **🛡️ Fitur Admin**: Bisa ngatur user dan email, ada RBAC permission control buat ngatur akses fitur dan resource
-
-- **📦 Lampiran Masuk Keluar**: Support kirim-terima attachment, filenya disimpen di R2 object storage buat di-download
-
-- **🔔 Push Email**: Email yang masuk bisa langsung diterusin ke bot Telegram atau email provider lain
-
-- **📡 Open API**: Bisa pakai API buat bikin user massal dan cari email berdasarkan banyak kondisi
-
-- **🔢 Deteksi Kode Verifikasi**: Pakai Workers AI, otomatis ngenalin kode verifikasi di email
-
-- **📈 Visualisasi Data**: Pakai ECharts buat nampilin detail data sistem, pertumbuhan user, dan email
-
-- **🎨 Custom Sesuka Lo**: Judul website, background login, dan transparansinya bisa diatur sendiri
-
-- **🤖 Verifikasi Manusia**: Terintegrasi Turnstile buat nahan bot-bot yang coba daftar massal
-
-- **📜 Fitur Lain**: Masih dikembangin terus...
-
-
+- **💰 Hemat Biaya:** Bisa di-deploy ke Cloudflare Workers, jadi nggak perlu keluar biaya server yang besar.
+- **💻 Responsive Design:** Tampilan otomatis menyesuaikan ukuran layar PC maupun sebagian besar browser mobile.
+- **📧 Pengiriman Email:** Terintegrasi dengan Cloudflare Email dan Resend untuk mengirim email, termasuk fitur bulk email (kirim email massal).
+- **🛡️ Fitur Admin:** Admin bisa manage user dan email, lengkap dengan kontrol akses berbasis RBAC untuk mengatur permission serta batas penggunaan resource.
+- **📦 Kirim & Terima Attachment:** Support pengiriman dan penerimaan file lampiran, dengan Cloudflare R2 sebagai object storage untuk menyimpan dan men-download file.
+- **🔔 Notifikasi Email:** Email yang masuk bisa otomatis di-forward ke bot Telegram atau layanan email provider lainnya.
+- **📡 Open API:** Support API untuk generate banyak akun user sekaligus dan melakukan pencarian email berdasarkan berbagai parameter.
+- **🔢 Deteksi OTP Otomatis:** Menggunakan Workers AI untuk mengenali kode verifikasi (OTP) secara otomatis dari email yang masuk.
+- **📈 Visualisasi Data:** Menggunakan ECharts untuk menampilkan statistik sistem, termasuk pertumbuhan user dan jumlah email dalam bentuk visual.
+- **🎨 Customisasi Tampilan:** Bisa custom judul website, background halaman login, hingga tingkat transparansi tampilan.
+- **🤖 Human Verification:** Terintegrasi dengan Cloudflare Turnstile untuk mencegah bot melakukan registrasi akun secara massal.
+- **📜 Dan Fitur Lainnya:** Masih terus dalam tahap development, jadi bakal ada fitur-fitur baru ke depannya.
 
 ## Tech Stack
 
